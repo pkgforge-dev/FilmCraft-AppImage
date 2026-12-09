@@ -1,8 +1,8 @@
 diff --git a/crates/ui-egui/src/updates_ui.rs b/crates/ui-egui/src/updates_ui.rs
-index 0a6a298..4e3f288 100644
+index a86a36b..46ca64f 100644
 --- a/crates/ui-egui/src/updates_ui.rs
 +++ b/crates/ui-egui/src/updates_ui.rs
-@@ -42,26 +42,14 @@ impl Default for Runtime {
+@@ -54,8 +54,8 @@ impl Default for Runtime {
  impl FilmcraftApp {
      /// Whether the app asks for a newer release when it starts (off until the desktop app turns it on).
      #[cfg(not(target_arch = "wasm32"))]
@@ -11,11 +11,18 @@ index 0a6a298..4e3f288 100644
 +    pub fn set_startup_update_check(&mut self, _on: bool) {
 +        // The AppImage is updated by its own package manager; no check is ever asked for.
      }
+ 
+     /// Turn the updater off: a Nightly build is updated by ArtCraft Launcher, and offering stable
+@@ -67,24 +67,9 @@ impl FilmcraftApp {
+     }
  }
  
 -pub(crate) fn check(app: &mut FilmcraftApp) -> Result<Value, String> {
 -    #[cfg(not(target_arch = "wasm32"))]
 -    {
+-        if app.updates_rt.disabled {
+-            return Err("Updates are managed by ArtCraft Launcher.".into());
+-        }
 -        app.updates_rt.check_requested = true;
 -        app.updates_rt.manual_window_open = true;
 -        if let Some(ctx) = &app.updates_rt.repaint {
