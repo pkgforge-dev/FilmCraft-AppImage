@@ -11,9 +11,10 @@ export ICON=/usr/share/icons/hicolor/256x256/apps/ai.storyteller.filmcraft.png
 export DESKTOP=/usr/share/applications/ai.storyteller.filmcraft.desktop
 export DEPLOY_OPENGL=1
 export DEPLOY_PULSE=1
+export WITH_ZENITY_RS=1
 
 # Deploy dependencies
-quick-sharun /usr/bin/filmcraft /usr/bin/filmcraft-cli /usr/bin/zenity
+quick-sharun /usr/bin/filmcraft /usr/bin/filmcraft-cli
 
 # Turn AppDir into AppImage
 quick-sharun --make-appimage
